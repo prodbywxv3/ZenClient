@@ -13,7 +13,7 @@ public class StorageESP extends Module {
     public boolean otherStorage = true;
 
     public StorageESP() {
-    super("Storage ESP", Category.RENDER);
+        super("Storage ESP", Category.RENDER);
     }
 
     public void toggleChests() {
@@ -32,3 +32,4 @@ public class StorageESP extends Module {
         spawners = !spawners;
     }
 }
+
