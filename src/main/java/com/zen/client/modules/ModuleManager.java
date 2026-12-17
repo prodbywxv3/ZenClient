@@ -13,16 +13,21 @@ public class ModuleManager {
     }
 
     public List<Module> getModules() {
-        return modules;
+        return List.copyOf(modules);
+    }
+
+    public List<Module> getModulesByCategory(Category category) {
+        return modules.stream()
+            .filter(module -> module.getCategory() == category)
+            .toList();
     }
 
     public Module getModule(String name) {
-        for (Module module : modules) {
-            if (module.getName().equalsIgnoreCase(name)) {
-                return module;
-            }
-        }
-        return null;
+        return modules.stream()
+            .filter(module -> module.getName()
+                .equalsIgnoreCase(name))
+            .findFirst()
+            .orElse(null);
     }
 
     public void toggle(String name) {
@@ -33,3 +38,4 @@ public class ModuleManager {
         }
     }
 }
+
