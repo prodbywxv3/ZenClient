@@ -5,7 +5,9 @@ plugins {
 
 version = '1.0.0'
 group = 'com.zen'
-archivesBaseName = 'zen-client'
+base {
+    archivesName = 'zen-client'
+}
 
 repositories {
     mavenCentral()
